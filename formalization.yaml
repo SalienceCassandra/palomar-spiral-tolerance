@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: The sharp tolerance for three spiral observations
+  description: For the four-arm spiral with slopes 1/2, 3/4, 1 and 5/4, accept each of three
+    specified probes when its second smallest arm distance in angle and log radius is at most
+    ε. For 0 ≤ ε < 2π/(4√5 + 15 + √41), the accepted shifts are exactly the translates of a
+    four-strip polygon by the period lattice. Both coordinate bounds are attained together.
+    At equality a false match violates the angular bound for every lattice point.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52C30
+
+sources:
+- title: Elastic Spiral II
+  authors:
+  - Cassandra Gustafson
+  type: private research note
+  location: Elastic_Spiral_02.pdf, p. 4, “Finite precision at sites 0, 45 and 24”, 19 December
+    2026
+  relationship: formalizes
+  note: The note states the threshold and rounded constants. The source development gives the
+    exact factors and an endpoint witness.
+- title: 'Estimation of parameter bounds from bounded-error data: a survey'
+  authors:
+  - Eric Walter
+  - Hélène Piet-Lahanier
+  type: article
+  location: Mathematics and Computers in Simulation 32 (1990), 449–468, abstract
+  relationship: background
+  note: Context for describing the entire set of parameter values consistent with bounded readings.
+    The constants and threshold here depend on the specified arms and probes.
+  id: https://doi.org/10.1016/0378-4754(90)90002-Z
+
+related_formalizations:
+- id: https://github.com/SalienceCassandra/elastic-spiral
+  relationship: adapts
+  note: Adapted from ElasticSpiral02/Robust.lean and RobustCut.lean with the needed part of
+    ElasticSpiral.lean. The port combines the proofs into one module and omits the superseded
+    smaller interval. The geometry equivalence also holds vacuously for negative tolerances.
+    The earlier project is private. This edition contains the proofs in full.
+
+status:
+  scope: The accuracy parameter bounds the second distance at each specified site. Distances
+    are Euclidean in the angle and log-radius chart. The assertion concerns this triple and
+    these slopes. There is no assumption of random noise or independent errors and no claim
+    of optimality over probe triples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ElasticSpiral.Robust.sharp_geometry
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: ElasticSpiral.Robust.full_bounds
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: ElasticSpiral.Robust.full_sharp
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: ElasticSpiral.Robust.cutoff_failure
+    file: Solution.lean
+    sorry_count: 0
+
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: ChatGPT and Codex
+    tool_setup: Mathematical development, Lean 4.19.0, Mathlib, computational examples and exposition.
+    prompting_notes: Follow the natural-language questions about reconstruction and establish
+      the limits of the observations.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1, Lake, Mathlib, Python, theorem comparison, source checks and editing.
+    prompting_notes: Prepare the original claims as independently readable Palomar projects
+      and verify the ports.
+  notes: Cassandra Gustafson directed the inquiry through natural language. AI systems developed
+    the mathematical arguments, formal statements, Lean proofs, computational checks and exposition.
+    Earlier records do not identify every model revision.
+
+fidelity:
+  divergences: Adapted from ElasticSpiral02/Robust.lean and RobustCut.lean with the needed part
+    of ElasticSpiral.lean. The port combines the proofs into one module and omits the superseded
+    smaller interval. The geometry equivalence also holds vacuously for negative tolerances.
+    No known change to the selected mathematical claims. The accuracy parameter bounds the second
+    distance at each specified site. Distances are Euclidean in the angle and log-radius chart.
+    The assertion concerns this triple and these slopes. There is no assumption of random noise
+    or independent errors and no claim of optimality over probe triples.
+
+review:
+  status: unchecked
+  notes: No independent human peer review. Development checks included a local build, axiom
+    audit and comparison of exported declarations. These are local checks on the prepared sources.
+
+alignment:
+  namespace: ElasticSpiral.Robust
+  statements:
+  - source: Elastic Spiral II, Elastic_Spiral_02.pdf, p. 4, “Finite precision at sites 0, 45
+      and 24”, 19 December 2026
+    lean: ElasticSpiral.Robust.sharp_geometry
+    module: Solution
+    status: proved
+    note: Characterizes the entire set of accepted translations below the cutoff.
+  - source: Elastic Spiral II, Elastic_Spiral_02.pdf, p. 4, “Finite precision at sites 0, 45
+      and 24”, 19 December 2026
+    lean: ElasticSpiral.Robust.full_bounds
+    module: Solution
+    status: proved
+    note: Bounds both coordinate errors relative to the same lattice point.
+  - source: Elastic Spiral II, Elastic_Spiral_02.pdf, p. 4, “Finite precision at sites 0, 45
+      and 24”, 19 December 2026
+    lean: ElasticSpiral.Robust.full_sharp
+    module: Solution
+    status: proved
+    note: Exhibits one accepted shift attaining both factors for each nonnegative subcritical
+      tolerance.
+  - source: Elastic Spiral II, Elastic_Spiral_02.pdf, p. 4, “Finite precision at sites 0, 45
+      and 24”, 19 December 2026
+    lean: ElasticSpiral.Robust.cutoff_failure
+    module: Solution
+    status: proved
+    note: Constructs a shift at the cutoff violating the angular guarantee for every lattice
+      point.
+
+acknowledgements: Lean, Lake, Mathlib, Comparator, con-ron, NanoDa and Palomar contributors.
